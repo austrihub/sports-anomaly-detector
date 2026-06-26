@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sports Odds Anomaly Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">⚡</div>
+      <div class="header-text">
+        <h1>Odds Anomaly Detector</h1>
+        <p>Live sportsbook data · AI-powered analysis · Sharp money signals</p>
+      </div>
+      <div class="live-dot">
+        <div class="dot"></div>
+        LIVE
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="sport">
+        <option value="soccer_fifa_world_cup">🏆 FIFA World Cup 2026</option>
+        <option value="soccer_epl">⚽ EPL Soccer</option>
+        <option value="basketball_nba">🏀 NBA Basketball</option>
+        <option value="americanfootball_nfl">🏈 NFL Football</option>
+        <option value="tennis_atp_french_open">🎾 Tennis ATP</option>
+      </select>
+      <button onclick="analyze()">Detect Anomalies →</button>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+    <div id="error" class="error hidden"></div>
+    <div id="result"></div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

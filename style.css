@@ -1,0 +1,417 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: #0d0d0d;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  
+  .logo {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  
+  .header-text h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f1f5f9;
+  }
+  
+  .header-text p {
+    color: #4a4a4a;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  
+  .live-dot {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #22c55e;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: blink 1.5s infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  
+  select {
+    flex: 1;
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: #e2e8f0;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  select:focus {
+    border-color: #f59e0b;
+  }
+  
+  button {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #0d0d0d;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  /* Status */
+  .status {
+    color: #4a4a4a;
+    font-size: 13px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  
+  .error {
+    background: #1c0808;
+    border: 1px solid #7f1d1d;
+    color: #fca5a5;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  
+  .hidden { display: none; }
+  
+  /* Summary bar */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  
+  .summary-card {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  
+  .summary-number {
+    font-size: 32px;
+    font-weight: 900;
+    color: #f1f5f9;
+    line-height: 1;
+  }
+  
+  .summary-label {
+    font-size: 10px;
+    color: #4a4a4a;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  
+  /* AI insight box */
+  .ai-box {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid #f59e0b;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  
+  .ai-box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f59e0b;
+    margin-bottom: 8px;
+  }
+  
+  .ai-box-text {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  /* Game cards */
+  .games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .game-card {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+  
+  .game-card:hover {
+    border-color: #2a2a2a;
+    transform: translateY(-1px);
+  }
+  
+  .game-card.anomaly {
+    border-left: 3px solid #f59e0b;
+  }
+  
+  .game-card.expanded {
+    border-color: #f59e0b;
+  }
+  
+  .game-row {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  
+  .game-status-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  
+  .game-info {
+    flex: 1;
+  }
+  
+  .game-teams {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 3px;
+  }
+  
+  .game-meta {
+    font-size: 11px;
+    color: #4a4a4a;
+  }
+  
+  .game-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  
+  .variance-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  
+  .variance-badge.high {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  
+  .variance-badge.normal {
+    background: #1a1a1a;
+    color: #4a4a4a;
+    border: 1px solid #2a2a2a;
+  }
+  
+  .expand-hint {
+    font-size: 10px;
+    color: #2a2a2a;
+  }
+  
+  .game-card:hover .expand-hint {
+    color: #4a4a4a;
+  }
+  
+  /* Expanded panel */
+  .expanded-panel {
+    display: none;
+    border-top: 1px solid #1e1e1e;
+    padding: 20px;
+    background: #0d0d0d;
+  }
+  
+  .expanded-panel.open {
+    display: block;
+  }
+  
+  .panel-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #4a4a4a;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  
+  .bookmakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .bookmaker-card {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  
+  .bookmaker-name {
+    font-size: 10px;
+    color: #4a4a4a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  
+  .odds-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  
+  .odds-label { color: #4a4a4a; }
+  
+  .odds-value {
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  
+  .odds-value.best {
+    color: #22c55e;
+    font-weight: 800;
+  }
+  
+  /* Best odds summary */
+  .best-odds-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .best-odds-card {
+    background: #141414;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  
+  .best-odds-team {
+    font-size: 11px;
+    color: #4a4a4a;
+    margin-bottom: 4px;
+  }
+  
+  .best-odds-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: #22c55e;
+  }
+  
+  .best-odds-book {
+    font-size: 10px;
+    color: #4a4a4a;
+    margin-top: 2px;
+  }
+  
+  /* AI game analysis */
+  .game-ai-box {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid #38bdf8;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  
+  .game-ai-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  
+  .game-ai-text {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  
+  .loading-text {
+    color: #4a4a4a;
+    font-size: 12px;
+    font-style: italic;
+  }
+  
+  .footer {
+    text-align: center;
+    color: #1e1e1e;
+    font-size: 11px;
+    margin-top: 60px;
+  }
